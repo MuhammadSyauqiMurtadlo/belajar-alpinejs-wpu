@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="//unpkg.com/alpinejs" defer></script>
+</head>
+
+<body>
+  <!-- <div x-data="{ open: false }">
+    <button @click="open = !open">Toggle</button>
+    <div x-show="open">Hello, Alpine!</div>
+  </div> -->
+
+  <div x-data="{open: false}" class="container mx-auto w-1/2 text-center mt-10 bg-lime-200 p-10 rounded-xl shadow-lg">
+    <!-- <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-500 to-pink-400 text-transparent bg-clip-text">
+      Hello, <span x-text="nama"></span> </h1> -->
+    <!-- <button @click="open = !open" x-text="open ? 'Tutup' : 'Buka'" class="px-4 py-2 bg-blue-500 text-white rounded-md">
+      Buka
+    </button>
+    <div x-show="open" class="w-3/4 mx-auto mt-5 p-5 bg-white rounded shadow">
+      lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
+    </div> -->
+
+    <button @click="open = !open" x-text="open ? 'Tutup' : 'Buka'" class="px-4 py-2 bg-blue-500 text-white rounded-md">
+      Buka
+    </button>
+    <template x-if="open">
+      <div class="w-3/4 mx-auto mt-5 p-5 bg-white rounded shadow">
+        lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
+      </div>
+    </template>
+  </div>
+
+  <div x-data="{ pesan: 'Hello, Alpine!' }"
+    class="container mx-auto w-1/2 text-center mt-10 bg-red-200 p-10 rounded-xl shadow">
+    <button @mouseenter="window.alert(pesan)" class="py-2 px-5 text-white rounded-md bg-blue-400">
+      Klik saya!
+    </button>
+  </div>
+</body>
+
+</html>
