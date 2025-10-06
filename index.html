@@ -25,7 +25,8 @@
       lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
     </div> -->
 
-    <button @click="open = !open" x-text="open ? 'Tutup' : 'Buka'" class="px-4 py-2 bg-blue-500 text-white rounded-md">
+    <button @click="open = !open" x-text="open ? 'Tutup' : 'Buka'" x-bind:class="open ? 'bg-cyan-600' : 'bg-slate-600'"
+      @click.outside="open = false" class="px-4 py-2 text-white rounded-md">
       Buka
     </button>
     <template x-if="open">
@@ -37,7 +38,7 @@
 
   <div x-data="{ pesan: 'Hello, Alpine!' }"
     class="container mx-auto w-1/2 text-center mt-10 bg-red-200 p-10 rounded-xl shadow">
-    <button @mouseenter="window.alert(pesan)" class="py-2 px-5 text-white rounded-md bg-blue-400">
+    <button @mouseleave="window.alert(pesan)" class="py-2 px-5 text-white rounded-md bg-blue-400">
       Klik saya!
     </button>
   </div>
